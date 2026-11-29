@@ -28,7 +28,7 @@ The header (labels in the site's own language; dharma-notes uses 選單):
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="site-head-inner">
   <div class="brand">
-    <a class="brand-mark" href="https://tiedy.com/" aria-label="tiedy 首頁"><svg viewBox="2.5 0 27 32" width="26" height="30" aria-hidden="true" fill="currentColor"><path d="M16 7.2C13 2.8 3.5 3.4 3.5 11.8C3.5 17.6 8.8 21 12.6 24.2C14.6 25.9 15.5 28 16 31C16.5 28 17.4 25.9 19.4 24.2C23.2 21 28.5 17.6 28.5 11.8C28.5 3.4 19 2.8 16 7.2Z"/><path d="M16 7.5V2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+    <a class="brand-mark" href="https://tiedy.com/" aria-label="tiedy 首頁"><svg viewBox="2.5 0 27 32" width="26" height="26" aria-hidden="true" fill="currentColor"><path d="M16 7.2C13 2.8 3.5 3.4 3.5 11.8C3.5 17.6 8.8 21 12.6 24.2C14.6 25.9 15.5 28 16 31C16.5 28 17.4 25.9 19.4 24.2C23.2 21 28.5 17.6 28.5 11.8C28.5 3.4 19 2.8 16 7.2Z"/><path d="M16 7.5V2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
     <span class="brand-sep" aria-hidden="true"></span><a href="…">App name</a>  <!-- an app only: a rule, then the app name to its own home; the tiedy home page shows the leaf alone -->
   </div>
   <!-- optional: one quick link that stays in the phone bar; give its copy in the nav class="head-dup" -->
