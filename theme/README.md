@@ -7,8 +7,8 @@ reference implementation.
 | File | What it holds |
 |---|---|
 | `tokens.css` | colours (light and dark), fonts, radius, page and rail widths |
-| `chrome.css` | base styles, the header with its phone menu, text-size and light/dark controls, page widths, the 目次 rail, cards, pills, buttons, notice, segmented switch, footer |
-| `chrome.js` | phone menu, light/dark toggle, text size (both remembered per device), 目次 highlight while reading |
+| `chrome.css` | base styles, the header with its phone menu, page widths, the 目次 rail, cards, pills, buttons, notice, segmented switch, footer |
+| `chrome.js` | phone menu, 目次 highlight while reading |
 | `logo.svg` | the tiedy mark as a standalone file: an off-white bodhi leaf on a near-black disc, the same as the favicon. For places outside the header (social avatars, documents). Headers draw the leaf inline instead (below), so it takes the text colour and fills its space |
 
 ## Using it in an app
@@ -20,18 +20,9 @@ the app's own stylesheet, after the theme, and use the tokens (`var(--accent)`),
 
 ## Markup contract
 
-In `<head>`, before any stylesheet paints, apply the saved choices (no flash of the wrong theme or size):
+**Light / dark and text size follow the system.** The tokens switch on `prefers-color-scheme`; text is sized in `rem`, so browser zoom and the phone's text-size setting scale it. No site carries its own theme or text-size control.
 
-```html
-<script>
-  try {
-    const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t;
-    const f = Number(localStorage.getItem("font-scale")); if (f) document.documentElement.style.fontSize = Math.round(f * 100) + "%";
-  } catch (e) {}
-</script>
-```
-
-The header (labels in the site's own language; dharma-notes uses 選單 / 字體 / 深淺):
+The header (labels in the site's own language; dharma-notes uses 選單):
 
 ```html
 <a class="skip" href="#main">Skip to content</a>
@@ -44,14 +35,6 @@ The header (labels in the site's own language; dharma-notes uses 選單 / 字體
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true"></span>Menu</button>
   <nav id="site-nav" aria-label="Main">
     <a href="…">…</a>
-    <span class="nav-settings">
-      <span class="nav-label" aria-hidden="true">Text</span>
-      <span class="font-size" role="group" aria-label="Text size">
-        <button type="button" data-font="-1" aria-label="Smaller text">A<small>−</small></button>
-        <button type="button" data-font="1" aria-label="Larger text">A<small>+</small></button>
-      </span>
-      <button class="theme-toggle" type="button" aria-label="Light or dark">◐<span class="nav-label" aria-hidden="true">Light / dark</span></button>
-    </span>
   </nav>
 </div></header>
 <main id="main" tabindex="-1" class="page">…</main>
