@@ -9,12 +9,12 @@ reference implementation.
 | `tokens.css` | colours (light and dark), fonts, radius, page and rail widths |
 | `chrome.css` | base styles, the header with its phone menu, text-size and light/dark controls, page widths, the 目次 rail, cards, pills, buttons, notice, segmented switch, footer |
 | `chrome.js` | phone menu, light/dark toggle, text size (both remembered per device), 目次 highlight while reading |
-| `logo.svg` | the tiedy mark: a white disc with a solid bodhi leaf. It is the brand in every header (no wordmark) and works on both light and dark themes because the disc carries its own background |
+| `logo.svg` | the tiedy mark: an off-white bodhi leaf on a near-black disc (Apple's #f5f5f7 on #1d1d1f), the same mark as the favicon. Every header starts with it; an app follows it with its name in `.brand-name`, the tiedy home page shows the mark alone. The disc carries its own background, so it works on light and dark themes |
 
 ## Using it in an app
 
 The source of truth is this folder. An app keeps a **synced copy** (so its build never depends on the network or
-on this repo being deployed) with a script that copies these four files in (`tokens.css`, `chrome.css`, `chrome.js`, `logo.svg`), e.g. `scripts/sync_theme.sh`.
+on this repo being deployed) with a script that copies these four files in (`tokens.css`, `chrome.css`, `chrome.js`, `logo.svg`; the logo goes to `public/theme/logo.svg`), e.g. `scripts/sync_theme.sh`.
 Edit the theme here, then run every app's sync and rebuild; never edit an app's copy. App-specific styles go in
 the app's own stylesheet, after the theme, and use the tokens (`var(--accent)`), never raw colours.
 
@@ -36,7 +36,8 @@ The header (labels in the site's own language; dharma-notes uses 選單 / 字體
 ```html
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="site-head-inner">
-  <a class="brand" href="…" aria-label="tiedy"><img src="/theme/logo.svg" alt="" width="36" height="36"></a>
+  <a class="brand" href="…" aria-label="tiedy"><img src="/theme/logo.svg" alt="" width="32" height="32"></a>
+  <!-- in an app: <a class="brand" href="…"><img src="…/theme/logo.svg" alt="" width="32" height="32"><span class="brand-name">App name</span></a> -->
   <!-- optional: one quick link that stays in the phone bar; give its copy in the nav class="head-dup" -->
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true"></span>Menu</button>
   <nav id="site-nav" aria-label="Main">
