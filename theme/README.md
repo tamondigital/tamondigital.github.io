@@ -9,7 +9,7 @@ reference implementation.
 | `tokens.css` | colours (light and dark), fonts, radius, page and rail widths |
 | `chrome.css` | base styles, the header with its phone menu, text-size and light/dark controls, page widths, the 目次 rail, cards, pills, buttons, notice, segmented switch, footer |
 | `chrome.js` | phone menu, light/dark toggle, text size (both remembered per device), 目次 highlight while reading |
-| `logo.svg` | the tiedy mark: a white disc with a lotus outline. It is the brand in every header (no wordmark) and works on both light and dark themes because the disc carries its own background |
+| `logo.svg` | the tiedy mark: a white disc with a solid bodhi leaf. It is the brand in every header (no wordmark) and works on both light and dark themes because the disc carries its own background |
 
 ## Using it in an app
 
