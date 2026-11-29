@@ -18,6 +18,7 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.4; }
 .site-head-inner { max-width: var(--page-wide); margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .brand { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; color: var(--ink); white-space: nowrap; }
 .brand:hover { text-decoration: none; }
+.brand img { display: block; width: 36px; height: 36px; }
 .brand span { font-weight: 400; color: var(--ink-3); margin-left: .5em; font-size: .9em; }
 .site-head nav { display: flex; gap: 18px; align-items: center; }
 .site-head nav a { color: var(--ink-2); white-space: nowrap; }

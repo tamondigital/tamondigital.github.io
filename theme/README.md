@@ -9,11 +9,12 @@ reference implementation.
 | `tokens.css` | colours (light and dark), fonts, radius, page and rail widths |
 | `chrome.css` | base styles, the header with its phone menu, text-size and light/dark controls, page widths, the 目次 rail, cards, pills, buttons, notice, segmented switch, footer |
 | `chrome.js` | phone menu, light/dark toggle, text size (both remembered per device), 目次 highlight while reading |
+| `logo.svg` | the tiedy mark: a white disc with a lotus outline. It is the brand in every header (no wordmark) and works on both light and dark themes because the disc carries its own background |
 
 ## Using it in an app
 
 The source of truth is this folder. An app keeps a **synced copy** (so its build never depends on the network or
-on this repo being deployed) with a script that copies these three files in, e.g. `scripts/sync_theme.sh`.
+on this repo being deployed) with a script that copies these four files in (`tokens.css`, `chrome.css`, `chrome.js`, `logo.svg`), e.g. `scripts/sync_theme.sh`.
 Edit the theme here, then run every app's sync and rebuild; never edit an app's copy. App-specific styles go in
 the app's own stylesheet, after the theme, and use the tokens (`var(--accent)`), never raw colours.
 
@@ -35,7 +36,7 @@ The header (labels in the site's own language; dharma-notes uses 選單 / 字體
 ```html
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="site-head-inner">
-  <a class="brand" href="…">Site name</a>
+  <a class="brand" href="…" aria-label="tiedy"><img src="/theme/logo.svg" alt="" width="36" height="36"></a>
   <!-- optional: one quick link that stays in the phone bar; give its copy in the nav class="head-dup" -->
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true"></span>Menu</button>
   <nav id="site-nav" aria-label="Main">

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="tiedy">
+  <circle cx="50" cy="50" r="48" fill="#ffffff" stroke="#8a3b2a" stroke-opacity=".22" stroke-width="1.5"/>
+  <g fill="none" stroke="#8a3b2a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M50 73C41 65 38.5 52 50 30C61.5 52 59 65 50 73Z"/>
+    <path d="M50 73C37 71.5 29.5 61 30.5 49C42.5 53 47.5 62 50 73Z"/>
+    <path d="M50 73C63 71.5 70.5 61 69.5 49C57.5 53 52.5 62 50 73Z"/>
+    <path d="M25 79Q50 86 75 79"/>
+  </g>
+</svg>
