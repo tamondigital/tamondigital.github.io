@@ -9,12 +9,12 @@ reference implementation.
 | `tokens.css` | colours (light and dark), fonts, radius, page and rail widths |
 | `chrome.css` | base styles, the header with its phone menu, text-size and light/dark controls, page widths, the 目次 rail, cards, pills, buttons, notice, segmented switch, footer |
 | `chrome.js` | phone menu, light/dark toggle, text size (both remembered per device), 目次 highlight while reading |
-| `logo.svg` | the tiedy mark: an off-white bodhi leaf on a near-black disc (Apple's #f5f5f7 on #1d1d1f), the same mark as the favicon. Every header starts with it; an app follows it with its name in `.brand-name`, the tiedy home page shows the mark alone. The disc carries its own background, so it works on light and dark themes |
+| `logo.svg` | the tiedy mark as a standalone file: an off-white bodhi leaf on a near-black disc, the same as the favicon. For places outside the header (social avatars, documents). Headers draw the leaf inline instead (below), so it takes the text colour and fills its space |
 
 ## Using it in an app
 
 The source of truth is this folder. An app keeps a **synced copy** (so its build never depends on the network or
-on this repo being deployed) with a script that copies these four files in (`tokens.css`, `chrome.css`, `chrome.js`, `logo.svg`; the logo goes to `public/theme/logo.svg`), e.g. `scripts/sync_theme.sh`.
+on this repo being deployed) with a script that copies the files it uses in (`tokens.css`, `chrome.css`, `chrome.js`), e.g. `scripts/sync_theme.sh`.
 Edit the theme here, then run every app's sync and rebuild; never edit an app's copy. App-specific styles go in
 the app's own stylesheet, after the theme, and use the tokens (`var(--accent)`), never raw colours.
 
@@ -36,8 +36,10 @@ The header (labels in the site's own language; dharma-notes uses 選單 / 字體
 ```html
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="site-head-inner">
-  <a class="brand" href="…" aria-label="tiedy"><img src="/theme/logo.svg" alt="" width="32" height="32"></a>
-  <!-- in an app: <a class="brand" href="…"><img src="…/theme/logo.svg" alt="" width="32" height="32"><span class="brand-name">App name</span></a> -->
+  <div class="brand">
+    <a class="brand-mark" href="https://tiedy.com/" aria-label="tiedy 首頁"><svg viewBox="2.5 0 27 32" width="26" height="30" aria-hidden="true" fill="currentColor"><path d="M16 7.2C13 2.8 3.5 3.4 3.5 11.8C3.5 17.6 8.8 21 12.6 24.2C14.6 25.9 15.5 28 16 31C16.5 28 17.4 25.9 19.4 24.2C23.2 21 28.5 17.6 28.5 11.8C28.5 3.4 19 2.8 16 7.2Z"/><path d="M16 7.5V2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+    <span class="brand-sep" aria-hidden="true"></span><a href="…">App name</a>  <!-- an app only: a rule, then the app name to its own home; the tiedy home page shows the leaf alone -->
+  </div>
   <!-- optional: one quick link that stays in the phone bar; give its copy in the nav class="head-dup" -->
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true"></span>Menu</button>
   <nav id="site-nav" aria-label="Main">
@@ -57,7 +59,7 @@ The header (labels in the site's own language; dharma-notes uses 選單 / 字體
 <script src="…/chrome.js" defer></script>
 ```
 
-**Home link.** Every app's nav starts with a link back to the landing page (`https://tiedy.com/`; 首頁 / Home).
+**Home link.** The leaf is the way back to the landing page (`https://tiedy.com/`) on every site, so no nav carries a 首頁 / Home link. The app name beside it, after a thin rule (parent │ app, like GitHub's org / repo), goes to the app's own home; the nav holds that app's pages.
 The landing page itself (`/index.html` in this repo) is built from this theme and is the model for a new app's
 home: `.hero`, `.cards`, `.notice`.
 
