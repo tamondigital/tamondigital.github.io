@@ -9,12 +9,13 @@ reference implementation.
 | `tokens.css` | colours (light and dark), fonts, radius, page and rail widths |
 | `chrome.css` | base styles, the header with its phone menu, page widths, the 目次 rail, cards, pills, buttons, notice, segmented switch, footer |
 | `chrome.js` | phone menu, 目次 highlight while reading |
+| `headroom.js` | the header stays at the top, hides while reading down, returns on a hand scroll up; the 頂部 / Top button |
 | `logo.svg` | the tiedy mark as a standalone file: an off-white bodhi leaf on a near-black disc, the same as the favicon. For places outside the header (social avatars, documents). Headers draw the leaf inline instead (below), so it takes the text colour and fills its space |
 
 ## Using it in an app
 
 The source of truth is this folder. An app keeps a **synced copy** (so its build never depends on the network or
-on this repo being deployed) with a script that copies the files it uses in (`tokens.css`, `chrome.css`, `chrome.js`), e.g. `scripts/sync_theme.sh`.
+on this repo being deployed) with a script that copies the files it uses in (`tokens.css`, `chrome.css`, `chrome.js`, `headroom.js`), e.g. `scripts/sync_theme.sh`.
 Edit the theme here, then run every app's sync and rebuild; never edit an app's copy. App-specific styles go in
 the app's own stylesheet, after the theme, and use the tokens (`var(--accent)`), never raw colours.
 
@@ -40,7 +41,14 @@ The header (labels in the site's own language; dharma-notes uses 選單):
 <main id="main" tabindex="-1" class="page">…</main>
 <footer class="site-foot"><p>…</p></footer>
 <script src="…/chrome.js" defer></script>
+<script src="…/headroom.js" defer></script>
 ```
+
+**Header while reading.** `headroom.js` keeps the header at the top of the window: it slides away while the reader
+scrolls down and comes back on any scroll up by hand, so the menu is never a long scroll away. A scroll the page
+makes itself (a follow-along player, a 目次 jump) only hides it. Every sticky bar an app adds sits under it with
+`top: var(--head-off, 0px)` (the header's height while shown, 0 while hidden); a bar pinned to the bottom of the
+window sets `--to-top-lift` to its height so the 頂部 button clears it.
 
 **Home link.** The leaf is the way back to the landing page (`https://tiedy.com/`) on every site, so no nav carries a 首頁 / Home link. The app name beside it, after a thin rule (parent │ app, like GitHub's org / repo), goes to the app's own home; the nav holds that app's pages.
 The landing page itself (`/index.html` in this repo) is built from this theme and is the model for a new app's
