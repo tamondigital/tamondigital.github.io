@@ -23,6 +23,34 @@
 <link rel="stylesheet" href="/theme/chrome.css">
 <script src="/theme/chrome.js" defer></script>
 <script src="/theme/headroom.js" defer></script>
+<style>
+/* this page only; the shared look is the theme above */
+.home-hero { padding: 40px 0 8px; }
+.home-hero h1 { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.5rem); line-height: 1.3; margin: 0 0 14px; text-wrap: balance; }
+.home-hero .lead { font-size: 1.08rem; color: var(--ink-2); max-width: 34em; margin: 0; line-height: 1.85; }
+.home-hero .lead-en { font-family: var(--serif-latin); font-size: 1rem; color: var(--ink-3); max-width: 38em; margin: 10px 0 0; line-height: 1.7; }
+.home .section-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 44px; }
+.home .section-title .muted { font-family: var(--serif-latin); font-size: .95rem; font-weight: 400; }
+.doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+.doors > li { display: flex; }
+.door { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 20px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+.door:hover { text-decoration: none; border-color: var(--accent); box-shadow: 0 6px 20px var(--shadow); }
+.door:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.door-kicker { font-size: .78rem; letter-spacing: .06em; color: var(--ink-3); }
+.door h3 { margin: 0; font-size: 1.35rem; }
+.door[lang="en"] h3 { font-family: var(--serif-latin); }
+.door p { margin: 0; color: var(--ink-2); font-size: .95rem; line-height: 1.8; }
+.door-go { margin-top: auto; padding-top: 6px; color: var(--accent); font-size: .92rem; font-weight: 600; }
+.door-go span { display: inline-block; transition: transform .2s; }
+.door:hover .door-go span { transform: translateX(3px); }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px 28px; list-style: none; margin: 0; padding: 0; }
+.rules li { border-top: 2px solid var(--line); padding-top: 12px; }
+.rules h3 { margin: 0 0 6px; font-size: 1rem; }
+.rules p { margin: 0; color: var(--ink-2); font-size: .92rem; line-height: 1.8; }
+.rules p[lang="en"] { margin-top: 8px; color: var(--ink-3); font-size: .88rem; line-height: 1.65; }
+@media (prefers-reduced-motion: reduce) { .door, .door-go span { transition: none; } .door:hover .door-go span { transform: none; } }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
@@ -34,32 +62,47 @@
     <a href="/dharma-translations/" lang="en">Dharma Translations</a>
   </nav>
 </div></header>
-<main id="main" tabindex="-1" class="page">
-  <section class="hero">
+<main id="main" tabindex="-1" class="page home">
+  <section class="home-hero">
     <h1>佛典講經：學習筆記與英譯</h1>
-    <p>歷年講經的學習筆記與完整逐字稿，以及隨法師的講解逐句研讀的漢傳佛典英文試譯。</p>
-    <p lang="en">Study notes and full transcripts of Dharma lectures on Chinese Buddhist texts, and provisional English of Chinese Buddhist texts read line by line through those lectures.</p>
+    <p class="lead">歷年講經的學習筆記與完整逐字稿，以及隨法師的講解逐句研讀的漢傳佛典英文試譯。</p>
+    <p class="lead-en" lang="en">Study notes and full transcripts of Dharma lectures on Chinese Buddhist texts, and provisional English of Chinese Buddhist texts read line by line through those lectures.</p>
   </section>
 
   <h2 class="section-title">跟著法師，讀懂經文 <span class="muted" lang="en">Follow the teacher, understand the text</span></h2>
-  <ul class="cards">
-    <li><a class="card" href="/dharma-notes/">
+  <ul class="doors">
+    <li><a class="door" href="/dharma-notes/">
+      <span class="door-kicker">中文・學習筆記與逐字稿</span>
       <h3>講經筆記</h3>
       <p>各講經系列的學習筆記與完整逐字稿，附名相、人物、地名索引與引用經論。每篇筆記的論點都附逐字稿出處，可直接跳到影片對應的時間點聽法師原講。</p>
+      <span class="door-go">進入講經筆記 <span aria-hidden="true">→</span></span>
     </a></li>
-    <li><a class="card" href="/dharma-translations/" lang="en">
+    <li><a class="door" href="/dharma-translations/" lang="en">
+      <span class="door-kicker">English・Study translations</span>
       <h3>Dharma Translations</h3>
-      <p>Provisional English of Chinese Buddhist texts, line by line, with the teacher's reading and every doubt shown. First text: 修華嚴奧旨妄盡還源觀 (T1876).</p>
+      <p>Provisional English of Chinese Buddhist texts, line by line, with the teacher's reading and every doubt shown, beginning with the Diamond Sutra (T0235) and 修華嚴奧旨妄盡還源觀 (T1876).</p>
+      <span class="door-go">Open Dharma Translations <span aria-hidden="true">→</span></span>
     </a></li>
   </ul>
 
   <h2 class="section-title">閱讀須知 <span class="muted" lang="en">Ground rules</span></h2>
-  <div class="notice">
-    <p>法義以法師原講為準，經文字句以 CBETA 為準；筆記與英譯是學習輔助，不能取代原講與原典。</p>
-    <p>AI 協助整理之處，頁面上都會註明，並附製作方式的說明。法師的話一律以法師的逐字稿呈現並標明出處；摘要與翻譯另行標示。</p>
-    <p>本站內容免費流通，請勿用於商業用途。CBETA 經文依 CC BY-NC-SA 4.0 授權。</p>
-    <p lang="en">Everything here is free to read and non-commercial. Anything made by AI says so on the page, with a link to how it is made; a teacher's words are shown as his transcript, and summaries and translations are labelled as such. Chinese canon text: CBETA, CC BY-NC-SA 4.0.</p>
-  </div>
+  <ul class="rules">
+    <li>
+      <h3>以原講與原典為準</h3>
+      <p>法義以法師原講為準，經文字句以 CBETA 為準；筆記與英譯是學習輔助，不能取代原講與原典。</p>
+      <p lang="en">The teacher's lectures and the CBETA text are the authority; the notes and translations are study aids and do not replace them.</p>
+    </li>
+    <li>
+      <h3>AI 協助之處都有註明</h3>
+      <p>AI 協助整理之處，頁面上都會註明，並附製作方式的說明。法師的話一律以法師的逐字稿呈現並標明出處；摘要與翻譯另行標示。</p>
+      <p lang="en">Anything made by AI says so on the page, with a link to how it is made; a teacher's words are shown as his transcript, and summaries and translations are labelled as such.</p>
+    </li>
+    <li>
+      <h3>免費流通</h3>
+      <p>本站內容免費流通，請勿用於商業用途。CBETA 經文依 CC BY-NC-SA 4.0 授權。</p>
+      <p lang="en">Everything here is free to read and non-commercial. Chinese canon text: CBETA, CC BY-NC-SA 4.0.</p>
+    </li>
+  </ul>
 </main>
 <footer class="site-foot">
   <p>tiedy.com・<a href="/dharma-notes/">講經筆記</a>・<a href="/dharma-translations/" lang="en">Dharma Translations</a></p>
