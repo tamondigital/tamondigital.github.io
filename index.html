@@ -24,32 +24,70 @@
 <script src="/theme/chrome.js" defer></script>
 <script src="/theme/headroom.js" defer></script>
 <style>
-/* this page only; the shared look is the theme above */
-.home-hero { padding: 40px 0 8px; }
-.home-hero h1 { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.5rem); line-height: 1.3; margin: 0 0 14px; text-wrap: balance; }
-.home-hero .lead { font-size: 1.08rem; color: var(--ink-2); max-width: 34em; margin: 0; line-height: 1.85; }
-.home-hero .lead-en { font-family: var(--serif-latin); font-size: 1rem; color: var(--ink-3); max-width: 38em; margin: 10px 0 0; line-height: 1.7; }
-.home .section-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 44px; }
+/* this page only; the shared look (tokens, header, controls) is the theme above */
+html, body { overflow-x: clip; }
+.home { max-width: var(--page-wide); }
+/* the gate: what tiedy is, beside a handful of the words the notes explain */
+.gate { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 40px 0 8px; }
+@media (min-width: 960px) { .gate { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; align-items: end; padding-top: 72px; } }
+.gate h1 { margin: 0 0 20px; font-size: clamp(2.4rem, 1.4rem + 4vw, 4.2rem); line-height: 1.12; letter-spacing: .04em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+.gate h1 .sub { display: block; margin-top: 10px; font-size: .42em; letter-spacing: .12em; color: var(--ink-2); font-weight: 400; }
+.gate .lead { font-size: 1.08rem; color: var(--ink-2); max-width: 32em; margin: 0; line-height: 1.9; }
+.gate .lead-en { font-family: var(--serif-latin); font-size: 1rem; color: var(--ink-3); max-width: 36em; margin: 12px 0 0; line-height: 1.7; }
+.terms { min-width: 0; padding: 20px 0 0; border-top: 1px solid var(--ink-3); }
+.terms[hidden] { display: none; }
+.terms h2 { margin: 0 0 12px; font-size: .95rem; font-weight: 600; color: var(--ink-2); }
+.terms ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; }
+.terms a { display: inline-block; padding: 2px 0; font-family: var(--serif); color: var(--ink-2); border-bottom: 1px solid transparent; }
+.terms a.s3 { font-size: 1.5rem; color: var(--ink); }
+.terms a.s2 { font-size: 1.18rem; }
+.terms a.s1 { font-size: 1rem; color: var(--ink-3); }
+.terms a:hover { color: var(--accent); text-decoration: none; border-bottom-color: currentColor; }
+/* the two ways in: numbered like chapters, not boxed */
+.home .section-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 72px 0 0; padding-bottom: 14px; border-bottom: 1px solid var(--ink-3); font-size: 1.4rem; }
 .home .section-title .muted { font-family: var(--serif-latin); font-size: .95rem; font-weight: 400; }
-.doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
-.doors > li { display: flex; }
-.door { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 20px; background: var(--surface);
-  border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); transition: border-color .2s, box-shadow .2s; }
-.door:hover { text-decoration: none; border-color: var(--accent); box-shadow: 0 6px 20px var(--shadow); }
-.door:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.door-kicker { font-size: .78rem; letter-spacing: .06em; color: var(--ink-3); }
-.door h3 { margin: 0; font-size: 1.35rem; }
-.door[lang="en"] h3 { font-family: var(--serif-latin); }
-.door p { margin: 0; color: var(--ink-2); font-size: .95rem; line-height: 1.8; }
-.door-go { margin-top: auto; padding-top: 6px; color: var(--accent); font-size: .92rem; font-weight: 600; }
-.door-go span { display: inline-block; transition: transform .2s; }
-.door:hover .door-go span { transform: translateX(3px); }
-.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px 28px; list-style: none; margin: 0; padding: 0; }
-.rules li { border-top: 2px solid var(--line); padding-top: 12px; }
-.rules h3 { margin: 0 0 6px; font-size: 1rem; }
+.ways { list-style: none; margin: 0; padding: 0; }
+.way { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0 20px; padding: 32px 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 960px) { .way { grid-template-columns: 5rem minmax(0, 5fr) minmax(0, 6fr); gap: 0 40px; } }
+.way-no { grid-row: 1 / span 3; font-family: var(--serif); font-size: 2.6rem; line-height: 1; color: var(--accent); }
+@media (min-width: 960px) { .way-no { font-size: 3.6rem; } }
+.way h3 { margin: 0; font-size: 1.8rem; line-height: 1.3; }
+.way h3 a { color: var(--ink); }
+.way h3 a:hover { color: var(--accent); text-decoration: none; }
+.way[lang="en"] h3 { font-family: var(--serif-latin); }
+.way-lang { margin: 4px 0 0; color: var(--ink-3); font-size: .88rem; }
+.way-desc { margin: 12px 0 0; color: var(--ink-2); font-size: .95rem; line-height: 1.85; }
+.way .btn { margin-top: 18px; min-height: 44px; }
+.way-list { list-style: none; margin: 20px 0 0; padding: 0; columns: 2 14em; column-gap: 28px; }
+@media (min-width: 960px) { .way-main { grid-column: 2; } .way-list { grid-column: 3; grid-row: 1 / span 3; margin-top: 4px; } }
+@media (max-width: 959px) { .way-main, .way-list { grid-column: 2; } }
+.way-list li { break-inside: avoid; }
+.way-list a { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; min-height: 40px; padding: 6px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-family: var(--serif); }
+.way[lang="en"] .way-list a { font-family: var(--serif-latin); }
+.way-list a:hover { color: var(--accent); text-decoration: none; }
+.way-list .n { flex: none; color: var(--ink-3); font-family: var(--sans); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.way-list[hidden] { display: none; }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px 32px; list-style: none; margin: 24px 0 0; padding: 0; }
+.rules li { border-top: 1px solid var(--ink-3); padding-top: 12px; }
+.rules h3 { margin: 0 0 6px; font-size: 1.05rem; }
 .rules p { margin: 0; color: var(--ink-2); font-size: .92rem; line-height: 1.8; }
 .rules p[lang="en"] { margin-top: 8px; color: var(--ink-3); font-size: .88rem; line-height: 1.65; }
-@media (prefers-reduced-motion: reduce) { .door, .door-go span { transition: none; } .door:hover .door-go span { transform: none; } }
+/* 繼續: the same bar the notes home shows, fixed to the foot of the window */
+.resume { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--bg); border-top: 1px solid var(--line); box-shadow: 0 -6px 18px var(--shadow); }
+.resume[hidden] { display: none; }
+.resume-prog { position: absolute; left: 0; top: -1px; height: 3px; width: 0; background: var(--accent); }
+.resume-in { max-width: var(--page-wide); margin: 0 auto; padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.resume-k { color: var(--ink-3); font-size: .82rem; }
+.resume-link { min-width: 0; color: var(--ink); font-family: var(--serif); font-size: 1.02rem; }
+.resume-at { color: var(--ink-3); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.resume-go { margin-left: auto; min-height: 44px; border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.resume-play { width: 0; height: 0; border-left: 9px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.resume-x { min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: var(--radius); background: none; color: var(--ink-3); font-size: 1.05rem; cursor: pointer; }
+.resume-x:hover { color: var(--accent); }
+body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
+@media (max-width: 640px) { .resume-k { display: none; } .resume-in { gap: 0 12px; } .resume-link { flex: 1 1 100%; padding-top: 4px; } }
+@media (prefers-reduced-motion: reduce) { .terms a { transition: none; } }
 </style>
 </head>
 <body>
@@ -63,27 +101,47 @@
   </nav>
 </div></header>
 <main id="main" tabindex="-1" class="page home">
-  <section class="home-hero">
-    <h1>佛典講經：學習筆記與英譯</h1>
-    <p class="lead">歷年講經的學習筆記與完整逐字稿，以及隨法師的講解逐句研讀的漢傳佛典英文試譯。</p>
-    <p class="lead-en" lang="en">Study notes and full transcripts of Dharma lectures on Chinese Buddhist texts, and provisional English of Chinese Buddhist texts read line by line through those lectures.</p>
+  <section class="gate">
+    <div>
+      <h1>佛典講經<span class="sub">學習筆記與英譯</span></h1>
+      <p class="lead">歷年講經的學習筆記與完整逐字稿，以及隨法師的講解逐句研讀的漢傳佛典英文試譯。</p>
+      <p class="lead-en" lang="en">Study notes and full transcripts of Dharma lectures on Chinese Buddhist texts, and provisional English of Chinese Buddhist texts read line by line through those lectures.</p>
+    </div>
+    <!-- filled from /dharma-notes/glance.json; stays hidden if it cannot be read -->
+    <section class="terms" id="terms" hidden aria-labelledby="terms-h">
+      <h2 id="terms-h">筆記裡講到的名相</h2>
+      <ul></ul>
+    </section>
   </section>
 
   <h2 class="section-title">跟著法師，讀懂經文 <span class="muted" lang="en">Follow the teacher, understand the text</span></h2>
-  <ul class="doors">
-    <li><a class="door" href="/dharma-notes/">
-      <span class="door-kicker">中文・學習筆記與逐字稿</span>
-      <h3>講經筆記</h3>
-      <p>各講經系列的學習筆記與完整逐字稿，附名相、人物、地名索引與引用經論。每篇筆記的論點都附逐字稿出處，可直接跳到影片對應的時間點聽法師原講。</p>
-      <span class="door-go">進入講經筆記 <span aria-hidden="true">→</span></span>
-    </a></li>
-    <li><a class="door" href="/dharma-translations/" lang="en">
-      <span class="door-kicker">English・Study translations</span>
-      <h3>Dharma Translations</h3>
-      <p>Provisional English of Chinese Buddhist texts, line by line, with the teacher's reading and every doubt shown, beginning with the Diamond Sutra (T0235) and 修華嚴奧旨妄盡還源觀 (T1876).</p>
-      <span class="door-go">Open Dharma Translations <span aria-hidden="true">→</span></span>
-    </a></li>
-  </ul>
+  <ol class="ways">
+    <li class="way">
+      <span class="way-no" aria-hidden="true">一</span>
+      <div class="way-main">
+        <h3><a href="/dharma-notes/">講經筆記</a></h3>
+        <p class="way-lang">中文　學習筆記與逐字稿</p>
+        <p class="way-desc">各講經系列的學習筆記與完整逐字稿，附名相、人物、地名索引與引用經論。每篇筆記的論點都附逐字稿出處，可直接跳到影片對應的時間點聽法師原講。</p>
+        <a class="btn" href="/dharma-notes/">進入講經筆記</a>
+      </div>
+      <!-- filled from /dharma-notes/glance.json -->
+      <ul class="way-list" id="series" hidden aria-label="講經系列"></ul>
+    </li>
+    <li class="way" lang="en">
+      <span class="way-no" aria-hidden="true">二</span>
+      <div class="way-main">
+        <h3><a href="/dharma-translations/">Dharma Translations</a></h3>
+        <p class="way-lang">English　Study translations</p>
+        <p class="way-desc">Provisional English of Chinese Buddhist texts, line by line, with the teacher's reading and every doubt shown.</p>
+        <a class="btn" href="/dharma-translations/">Open Dharma Translations</a>
+      </div>
+      <ul class="way-list" aria-label="Texts">
+        <li><a href="/dharma-translations/T0235-jin-gang-jing/">The Diamond Sutra <span class="n">T0235</span></a></li>
+        <li><a href="/dharma-translations/T1876-wang-jin-huan-yuan-guan/">Ending Delusion and Returning to the Source <span class="n">T1876</span></a></li>
+        <li><a href="/dharma-translations/T2011-zui-shang-sheng-lun/">Treatise on the Supreme Vehicle <span class="n">T2011</span></a></li>
+      </ul>
+    </li>
+  </ol>
 
   <h2 class="section-title">閱讀須知 <span class="muted" lang="en">Ground rules</span></h2>
   <ul class="rules">
@@ -105,7 +163,68 @@
   </ul>
 </main>
 <footer class="site-foot">
-  <p>tiedy.com・<a href="/dharma-notes/">講經筆記</a>・<a href="/dharma-translations/" lang="en">Dharma Translations</a></p>
+  <p>tiedy.com　<a href="/dharma-notes/">講經筆記</a>　<a href="/dharma-translations/" lang="en">Dharma Translations</a></p>
 </footer>
+<div class="resume" id="resume" hidden>
+  <span class="resume-prog" aria-hidden="true"></span>
+  <div class="resume-in">
+    <span class="resume-k">上次聽到</span>
+    <a class="resume-link" href=""><span class="resume-t"></span></a>
+    <span class="resume-at"></span>
+    <a class="btn resume-go" href=""><span class="resume-play" aria-hidden="true"></span>繼續聽</a>
+    <button class="resume-x" type="button" aria-label="關閉，直到下次聽講">✕</button>
+  </div>
+</div>
+<script>
+// Both read what dharma-notes publishes on this same domain; any failure leaves the parts hidden. ES5, like the notes.
+(function () {
+  if (!window.fetch) return;
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  // the series and a random handful of 名相, from /dharma-notes/glance.json
+  fetch("/dharma-notes/glance.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
+    if (!g) return;
+    var ul = document.getElementById("series");
+    g.series.forEach(function (s) { var li = el("li"), a = el("a", null, s.name); a.href = s.url; a.appendChild(el("span", "n", s.n + " 講")); li.appendChild(a); ul.appendChild(li); });
+    ul.hidden = !g.series.length;
+    var p = g.terms.slice();
+    for (var i = p.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = p[i]; p[i] = p[j]; p[j] = x; }
+    var box = document.getElementById("terms"), tl = box.querySelector("ul");
+    p.slice(0, 18).forEach(function (t) {
+      var rank = g.terms.indexOf(t), li = el("li"), a = el("a", "s" + (rank < 12 ? 3 : rank < 48 ? 2 : 1), t.name);
+      a.href = t.url; li.appendChild(a); tl.appendChild(li);
+    });
+    box.hidden = !p.length;
+  })["catch"](function () {});
+  // 繼續: the talk left most recently in the notes' player (localStorage "pos:<video id>" = { t, d, at })
+  var best = null;
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (!k || k.indexOf("pos:") !== 0) continue;
+      var v = JSON.parse(localStorage.getItem(k));
+      if (v && v.t && (!best || v.at > best.at)) best = { id: k.slice(4), t: Math.floor(v.t), d: v.d || 0, at: v.at || 0 };
+    }
+  } catch (e) { return; }
+  if (!best) return;
+  var shut = "resume-closed:" + best.id + "@" + best.at;
+  try { if (localStorage.getItem("resume-closed") === shut) return; } catch (e) {}
+  function tm(s) { var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (x < 10 ? "0" : "") + x; }
+  fetch("/dharma-notes/resume.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (map) {
+    var hit = map && map[best.id]; if (!hit) return;
+    var p = document.getElementById("resume");
+    p.querySelector(".resume-link").href = p.querySelector(".resume-go").href = hit[0];
+    p.querySelector(".resume-t").textContent = hit[1];
+    p.querySelector(".resume-at").textContent = tm(best.t) + (best.d ? " ／ " + tm(Math.floor(best.d)) : "");
+    if (best.d) p.querySelector(".resume-prog").style.width = Math.min(100, best.t / best.d * 100) + "%";
+    p.hidden = false;
+    var lift = function () { document.documentElement.style.setProperty("--to-top-lift", p.hidden ? "0px" : p.offsetHeight + "px"); };
+    lift(); window.addEventListener("resize", lift);
+    p.querySelector(".resume-x").addEventListener("click", function () {
+      p.hidden = true; lift();
+      try { localStorage.setItem("resume-closed", shut); } catch (e) {}
+    });
+  })["catch"](function () {});
+})();
+</script>
 </body>
 </html>

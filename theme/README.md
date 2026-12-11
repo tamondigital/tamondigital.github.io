@@ -51,8 +51,16 @@ makes itself (a follow-along player, a 目次 jump) only hides it. Every sticky 
 window sets `--to-top-lift` to its height so the 頂部 button clears it.
 
 **Home link.** The leaf is the way back to the landing page (`https://tiedy.com/`) on every site, so no nav carries a 首頁 / Home link. The app name beside it, after a thin rule (parent │ app, like GitHub's org / repo), goes to the app's own home; the nav holds that app's pages.
-The landing page itself (`/index.html` in this repo) is built from this theme and is the model for a new app's
-home: `.hero`, `.cards`, `.notice`.
+The theme sets the material (colours, type, controls, header), not what a page holds or in what order: each app
+composes its own home from its own content. `.hero` and `.cards` are plain building blocks, not a page plan.
+
+## Controls
+
+Square corners (`--radius`, 3 px), thin outlines, no fills. Every page has at most **one** filled, bold mark: the
+**seal** (`.seal`), a square of the accent colour with its two or three characters set vertically, for the page's
+main action. A seal joined to a field is `.field-seal` (an `input` then a `button.seal`). Everything else is quiet:
+`.btn` is an outlined rectangle, `.pill` a hairline tag, `.seg-switch` marks the chosen view with an accent
+underline, `.notice` is an outlined panel. No pill shapes, no rounded grey boxes, no lift on hover.
 
 ## Layout rules
 
