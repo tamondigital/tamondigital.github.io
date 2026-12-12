@@ -27,9 +27,19 @@
 /* this page only; the shared look (tokens, header, controls) is the theme above */
 html, body { overflow-x: clip; }
 .home { max-width: var(--page-wide); }
-/* the gate: what tiedy is */
-.gate { padding: 40px 0 8px; max-width: 46em; }
-@media (min-width: 960px) { .gate { padding-top: 64px; } }
+/* the gate: what tiedy is, beside one phrase (wide screens only; the phrase section below serves every width) */
+.gate { display: grid; grid-template-columns: minmax(0, 1fr); padding: 40px 0 8px; }
+@media (min-width: 960px) { .gate { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; align-items: center; padding-top: 64px; } }
+.hp { display: none; padding: 4px 0 4px 28px; border-left: 2px solid var(--accent); }
+@media (min-width: 960px) { .hp:not([hidden]) { display: block; } }
+.hp-k { margin: 0; color: var(--ink-3); font-size: .8rem; letter-spacing: .12em; }
+.hp-phrase { margin: 10px 0 0; font-family: var(--serif); font-size: clamp(1.7rem, 1rem + 1.4vw, 2.3rem); font-weight: 700; line-height: 1.45; letter-spacing: .04em; color: var(--ink); text-wrap: balance; }
+.hp-meaning { margin: 16px 0 0; color: var(--ink-2); font-family: var(--serif); line-height: 1.85; }
+.hp-meaning .pf-k a { margin-left: 6px; }
+.hp-src { margin: 14px 0 0; color: var(--ink-3); font-size: .86rem; line-height: 1.7; }
+.hp-src a { color: var(--ink-3); }
+.hp-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0 0; }
+.hp-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .92rem; }
 .gate h1 { margin: 0 0 20px; font-size: clamp(2.4rem, 1.4rem + 4vw, 4.2rem); line-height: 1.12; letter-spacing: .04em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
 .gate h1 .sub { display: block; margin-top: 10px; font-size: .42em; letter-spacing: .12em; color: var(--ink-2); font-weight: 400; }
 .gate .lead { font-size: 1.08rem; color: var(--ink-2); max-width: 32em; margin: 0; line-height: 1.9; }
@@ -128,6 +138,14 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
       <p class="lead">歷年講經的學習筆記與完整逐字稿，以及隨法師的講解逐句研讀的漢傳佛典英文試譯。</p>
       <p class="lead-en" lang="en">Study notes and full transcripts of Dharma lectures on Chinese Buddhist texts, and provisional English of Chinese Buddhist texts read line by line through those lectures.</p>
     </div>
+    <!-- one phrase from /phrases.json, wide screens only; stays hidden if it cannot be read -->
+    <aside class="hp" id="hero-phrase" hidden aria-labelledby="hp-k">
+      <p class="hp-k" id="hp-k">一句話</p>
+      <p class="hp-phrase"></p>
+      <p class="hp-meaning"></p>
+      <p class="hp-src"></p>
+      <p class="hp-links"><a class="hp-at" href="/dharma-notes/">讀這一講的筆記</a><a href="#phrases">更多句子 ↓</a></p>
+    </aside>
   </section>
 
   <h2 class="section-title">跟著法師，讀懂經文 <span class="muted" lang="en">Follow the teacher, understand the text</span></h2>
@@ -225,6 +243,9 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
     var box = document.getElementById("phrases"); if (!all.length) return;
     var field = box.querySelector(".pf-field"), card = box.querySelector(".pf-card"), SHOWN = 7;
     var ranked = all.slice().sort(function (a, b) { return b.talks - a.talks; });
+    var lead = ranked[Math.floor(Math.random() * Math.min(8, ranked.length))];
+    heroPhrase(lead);
+    var pool = all.length > SHOWN ? all.filter(function (p) { return p !== lead; }) : all;
     function size(p) { var r = ranked.indexOf(p); return r < 8 ? 3 : r < 20 ? 2 : 1; }
     function open(p, a) {
       var on = field.querySelector('[aria-expanded="true"]'); if (on) on.setAttribute("aria-expanded", "false");
@@ -253,7 +274,7 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
       card.hidden = false;
     }
     function deal() {
-      var p = all.slice();
+      var p = pool.slice();
       for (var i = p.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = p[i]; p[i] = p[j]; p[j] = x; }
       field.textContent = "";
       p.slice(0, SHOWN).forEach(function (ph, i) {
@@ -271,6 +292,25 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
     box.querySelector(".pf-deal").addEventListener("click", deal);
     deal();
     box.hidden = false;
+  }
+  // the hero's one phrase: the phrase, its AI-assisted summary (labelled), its canon source, the note that teaches it
+  function heroPhrase(p) {
+    var h = document.getElementById("hero-phrase"); if (!h || !p) return;
+    h.querySelector(".hp-phrase").textContent = p.phrase;
+    var m = h.querySelector(".hp-meaning");
+    if (p.meaning) {
+      var k = el("span", "pf-k", "大意・AI 協助依講經整理"), how = el("a", null, "製作方式");
+      how.href = "/dharma-notes/about/"; k.appendChild(how); m.appendChild(k);
+      m.appendChild(document.createTextNode(p.meaning));
+    } else m.hidden = true;
+    var src = h.querySelector(".hp-src"), s = p.sources[0];
+    if (s) {
+      src.appendChild(document.createTextNode((p.differs ? "※ " : "") + "出自"));
+      var c = el("a", null, (s.title ? "《" + s.title + "》" : "") + " CBETA " + s.cbeta); c.href = s.url; src.appendChild(c);
+      src.appendChild(document.createTextNode("　" + p.talks + " 講談到"));
+    } else src.hidden = true;
+    if (p.at) h.querySelector(".hp-at").href = p.at;
+    h.hidden = false;
   }
   // 繼續: the talk left most recently in the notes' player (localStorage "pos:<video id>" = { t, d, at })
   var best = null;
