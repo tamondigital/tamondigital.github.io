@@ -222,7 +222,11 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
       a.setAttribute("aria-expanded", "true");
       card.textContent = "";
       card.appendChild(el("p", "pf-phrase", p.phrase));
-      if (p.meaning) { var m = el("p", "pf-meaning"); m.appendChild(el("span", "pf-k", "大意（依講經整理）")); m.appendChild(document.createTextNode(p.meaning)); card.appendChild(m); }
+      if (p.meaning) {
+        var m = el("p", "pf-meaning"), k = el("span", "pf-k", "大意・AI 協助依講經整理　"), how = el("a", null, "製作方式");
+        how.href = "/dharma-notes/about/"; k.appendChild(how); m.appendChild(k);
+        m.appendChild(document.createTextNode(p.meaning)); card.appendChild(m);
+      }
       p.sources.forEach(function (s) {
         var q = el("p", "pf-src"); q.appendChild(el("span", "pf-k", p.differs ? "※ 原典" : "原典"));
         q.appendChild(document.createTextNode(s.text + " "));
