@@ -27,26 +27,29 @@
 /* this page only; the shared look (tokens, header, controls) is the theme above */
 html, body { overflow-x: clip; }
 .home { max-width: var(--page-wide); }
-/* the gate: what tiedy is, beside a handful of the words the notes explain */
-.gate { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 40px 0 8px; }
-@media (min-width: 960px) { .gate { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; align-items: end; padding-top: 72px; } }
+/* the gate: what tiedy is */
+.gate { padding: 40px 0 8px; max-width: 46em; }
+@media (min-width: 960px) { .gate { padding-top: 64px; } }
 .gate h1 { margin: 0 0 20px; font-size: clamp(2.4rem, 1.4rem + 4vw, 4.2rem); line-height: 1.12; letter-spacing: .04em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
 .gate h1 .sub { display: block; margin-top: 10px; font-size: .42em; letter-spacing: .12em; color: var(--ink-2); font-weight: 400; }
 .gate .lead { font-size: 1.08rem; color: var(--ink-2); max-width: 32em; margin: 0; line-height: 1.9; }
 .gate .lead-en { font-family: var(--serif-latin); font-size: 1rem; color: var(--ink-3); max-width: 36em; margin: 12px 0 0; line-height: 1.7; }
 /* the phrases the teacher returns to: a field of lines; one opens a card with its canon text and where he says it */
-.pf { min-width: 0; padding: 20px 0 0; border-top: 1px solid var(--ink-3); }
 .pf[hidden] { display: none; }
-.pf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.pf-head h2 { margin: 0; font-size: .95rem; font-weight: 600; color: var(--ink-2); }
-.pf-deal { min-height: 40px; }
-.pf-field { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; }
-.pf-w { display: inline-block; padding: 2px 0; font-family: var(--serif); color: var(--ink-2); line-height: 1.5; border-bottom: 1px solid transparent; }
+.pf-head { display: flex; align-items: center; gap: 12px; margin: 72px 0 0; padding-bottom: 10px; border-bottom: 1px solid var(--ink-3); }
+.home .pf-head .section-title { margin: 0; padding: 0; border: 0; }
+.pf-deal { margin-left: auto; flex: none; min-height: 44px; }
+.pf-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 40px; padding: 16px 0 0; }
+@media (min-width: 960px) { .pf-body { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; padding-left: calc(5rem + 40px); } }
+.pf-field { list-style: none; margin: 0; padding: 0; }
+.pf-field li { border-bottom: 1px solid var(--line); }
+.pf-w { display: flex; align-items: center; min-height: 48px; padding: 6px 0; font-family: var(--serif); color: var(--ink-2); line-height: 1.5; }
 .pf-w.s3 { font-size: 1.28rem; color: var(--ink); }
 .pf-w.s2 { font-size: 1.1rem; }
 .pf-w.s1 { font-size: .98rem; color: var(--ink-3); }
-.pf-w:hover, .pf-w[aria-expanded="true"] { color: var(--accent); text-decoration: none; border-bottom-color: currentColor; }
-.pf-card { margin: 14px 0 0; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.pf-w:hover, .pf-w[aria-expanded="true"] { color: var(--accent); text-decoration: none; }
+.pf-w[aria-expanded="true"]::after { content: ""; margin-left: auto; padding-left: 12px; width: 0; height: 0; border-left: 7px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.pf-card { margin: 8px 0 0; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .pf-card[hidden] { display: none; }
 .pf-card p { margin: 0; }
 .pf-phrase { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; line-height: 1.5; color: var(--ink); }
@@ -125,15 +128,6 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
       <p class="lead">歷年講經的學習筆記與完整逐字稿，以及隨法師的講解逐句研讀的漢傳佛典英文試譯。</p>
       <p class="lead-en" lang="en">Study notes and full transcripts of Dharma lectures on Chinese Buddhist texts, and provisional English of Chinese Buddhist texts read line by line through those lectures.</p>
     </div>
-    <!-- filled from /phrases.json; stays hidden if it cannot be read -->
-    <section class="pf" id="phrases" hidden aria-labelledby="pf-h">
-      <div class="pf-head">
-        <h2 id="pf-h">從一句話開始</h2>
-        <button class="btn pf-deal" type="button">換一組</button>
-      </div>
-      <ul class="pf-field"></ul>
-      <div class="pf-card" aria-live="polite"></div>
-    </section>
   </section>
 
   <h2 class="section-title">跟著法師，讀懂經文 <span class="muted" lang="en">Follow the teacher, understand the text</span></h2>
@@ -164,6 +158,18 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
       </ul>
     </li>
   </ol>
+
+  <!-- filled from /phrases.json; stays hidden, heading included, if it cannot be read -->
+  <section class="pf" id="phrases" hidden aria-labelledby="pf-h">
+    <div class="pf-head">
+      <h2 class="section-title" id="pf-h">從一句話開始 <span class="muted" lang="en">Start from a phrase</span></h2>
+      <button class="btn pf-deal" type="button">換一組</button>
+    </div>
+    <div class="pf-body">
+      <ul class="pf-field"></ul>
+      <div class="pf-card" aria-live="polite"></div>
+    </div>
+  </section>
 
   <h2 class="section-title">閱讀須知 <span class="muted" lang="en">Ground rules</span></h2>
   <ul class="rules">
@@ -256,6 +262,7 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
         a.addEventListener("click", function (ev) {
           if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
           ev.preventDefault(); open(ph, a);
+          if (card.getBoundingClientRect().bottom > innerHeight) card.scrollIntoView({ block: "nearest" });
         });
         li.appendChild(a); field.appendChild(li);
         if (!i) open(ph, a);
