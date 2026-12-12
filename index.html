@@ -34,15 +34,33 @@ html, body { overflow-x: clip; }
 .gate h1 .sub { display: block; margin-top: 10px; font-size: .42em; letter-spacing: .12em; color: var(--ink-2); font-weight: 400; }
 .gate .lead { font-size: 1.08rem; color: var(--ink-2); max-width: 32em; margin: 0; line-height: 1.9; }
 .gate .lead-en { font-family: var(--serif-latin); font-size: 1rem; color: var(--ink-3); max-width: 36em; margin: 12px 0 0; line-height: 1.7; }
-.terms { min-width: 0; padding: 20px 0 0; border-top: 1px solid var(--ink-3); }
-.terms[hidden] { display: none; }
-.terms h2 { margin: 0 0 12px; font-size: .95rem; font-weight: 600; color: var(--ink-2); }
-.terms ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; }
-.terms a { display: inline-block; padding: 2px 0; font-family: var(--serif); color: var(--ink-2); border-bottom: 1px solid transparent; }
-.terms a.s3 { font-size: 1.5rem; color: var(--ink); }
-.terms a.s2 { font-size: 1.18rem; }
-.terms a.s1 { font-size: 1rem; color: var(--ink-3); }
-.terms a:hover { color: var(--accent); text-decoration: none; border-bottom-color: currentColor; }
+/* the phrases the teacher returns to: a field of lines; one opens a card with its canon text and where he says it */
+.pf { min-width: 0; padding: 20px 0 0; border-top: 1px solid var(--ink-3); }
+.pf[hidden] { display: none; }
+.pf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.pf-head h2 { margin: 0; font-size: .95rem; font-weight: 600; color: var(--ink-2); }
+.pf-deal { min-height: 40px; }
+.pf-field { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; }
+.pf-w { display: inline-block; padding: 2px 0; font-family: var(--serif); color: var(--ink-2); line-height: 1.5; border-bottom: 1px solid transparent; }
+.pf-w.s3 { font-size: 1.28rem; color: var(--ink); }
+.pf-w.s2 { font-size: 1.1rem; }
+.pf-w.s1 { font-size: .98rem; color: var(--ink-3); }
+.pf-w:hover, .pf-w[aria-expanded="true"] { color: var(--accent); text-decoration: none; border-bottom-color: currentColor; }
+.pf-card { margin: 14px 0 0; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.pf-card[hidden] { display: none; }
+.pf-card p { margin: 0; }
+.pf-phrase { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; line-height: 1.5; color: var(--ink); }
+.pf-k { display: block; margin-bottom: 2px; color: var(--ink-3); font-family: var(--sans); font-size: .76rem; letter-spacing: .06em; }
+.pf-meaning { margin-top: 10px !important; color: var(--ink-2); font-family: var(--serif); line-height: 1.85; }
+.pf-src { margin-top: 12px !important; padding-left: 12px; border-left: 2px solid var(--line); font-family: var(--serif); color: var(--ink-2); font-size: .95rem; line-height: 1.85; }
+.pf-src a { color: var(--ink-3); font-family: var(--sans); font-size: .8rem; }
+.pf-snip { display: block; margin-top: 12px; padding: 10px 0 0; border-top: 1px solid var(--line); color: var(--ink); line-height: 1.8; }
+.pf-snip:hover { text-decoration: none; }
+.pf-snip:hover .pf-from { text-decoration: underline; }
+.pf-snip-t { display: block; font-size: .92rem; }
+.pf-from { display: block; margin-top: 4px; color: var(--accent); font-size: .84rem; }
+.pf-talks { margin-top: 10px !important; font-size: .86rem; color: var(--ink-3); }
+.pf-talks a { margin-right: 12px; white-space: nowrap; }
 /* the two ways in: numbered like chapters, not boxed */
 .home .section-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 72px 0 0; padding-bottom: 14px; border-bottom: 1px solid var(--ink-3); font-size: 1.4rem; }
 .home .section-title .muted { font-family: var(--serif-latin); font-size: .95rem; font-weight: 400; }
@@ -87,7 +105,7 @@ html, body { overflow-x: clip; }
 .resume-x:hover { color: var(--accent); }
 body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
 @media (max-width: 640px) { .resume-k { display: none; } .resume-in { gap: 0 12px; } .resume-link { flex: 1 1 100%; padding-top: 4px; } }
-@media (prefers-reduced-motion: reduce) { .terms a { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pf-w { transition: none; } }
 </style>
 </head>
 <body>
@@ -108,9 +126,13 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
       <p class="lead-en" lang="en">Study notes and full transcripts of Dharma lectures on Chinese Buddhist texts, and provisional English of Chinese Buddhist texts read line by line through those lectures.</p>
     </div>
     <!-- filled from /dharma-notes/glance.json; stays hidden if it cannot be read -->
-    <section class="terms" id="terms" hidden aria-labelledby="terms-h">
-      <h2 id="terms-h">筆記裡講到的名相</h2>
-      <ul></ul>
+    <section class="pf" id="phrases" hidden aria-labelledby="pf-h">
+      <div class="pf-head">
+        <h2 id="pf-h">從一句話開始</h2>
+        <button class="btn pf-deal" type="button">換一組</button>
+      </div>
+      <ul class="pf-field"></ul>
+      <div class="pf-card" aria-live="polite"></div>
     </section>
   </section>
 
@@ -180,21 +202,62 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
 (function () {
   if (!window.fetch) return;
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
-  // the series and a random handful of 名相, from /dharma-notes/glance.json
+  // the series and the phrases the teacher returns to, from /dharma-notes/glance.json
   fetch("/dharma-notes/glance.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
     if (!g) return;
     var ul = document.getElementById("series");
     g.series.forEach(function (s) { var li = el("li"), a = el("a", null, s.name); a.href = s.url; a.appendChild(el("span", "n", s.n + " 講")); li.appendChild(a); ul.appendChild(li); });
     ul.hidden = !g.series.length;
-    var p = g.terms.slice();
-    for (var i = p.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = p[i]; p[i] = p[j]; p[j] = x; }
-    var box = document.getElementById("terms"), tl = box.querySelector("ul");
-    p.slice(0, 18).forEach(function (t) {
-      var rank = g.terms.indexOf(t), li = el("li"), a = el("a", "s" + (rank < 12 ? 3 : rank < 48 ? 2 : 1), t.name);
-      a.href = t.url; li.appendChild(a); tl.appendChild(li);
-    });
-    box.hidden = !p.length;
+    phraseField(g.phrases || []);
   })["catch"](function () {});
+  // a handful of phrases at a time, sized by how many talks say them; one opens a card: the phrase, a summary of
+  // how it is taught, the canon text it comes from, a passage of the notes, the talks that say it most
+  function phraseField(all) {
+    var box = document.getElementById("phrases"); if (!all.length) return;
+    var field = box.querySelector(".pf-field"), card = box.querySelector(".pf-card"), SHOWN = 7;
+    var ranked = all.slice().sort(function (a, b) { return b.talks - a.talks; });
+    function size(p) { var r = ranked.indexOf(p); return r < 8 ? 3 : r < 20 ? 2 : 1; }
+    function open(p, a) {
+      var on = field.querySelector('[aria-expanded="true"]'); if (on) on.setAttribute("aria-expanded", "false");
+      a.setAttribute("aria-expanded", "true");
+      card.textContent = "";
+      card.appendChild(el("p", "pf-phrase", p.phrase));
+      if (p.meaning) { var m = el("p", "pf-meaning"); m.appendChild(el("span", "pf-k", "大意（依講經整理）")); m.appendChild(document.createTextNode(p.meaning)); card.appendChild(m); }
+      p.sources.forEach(function (s) {
+        var q = el("p", "pf-src"); q.appendChild(el("span", "pf-k", p.differs ? "※ 原典" : "原典"));
+        q.appendChild(document.createTextNode(s.text + " "));
+        var c = el("a", null, (s.title ? "《" + s.title + "》" : "") + " CBETA " + s.cbeta); c.href = s.url; q.appendChild(c);
+        card.appendChild(q);
+      });
+      if (p.snip && p.at) {
+        var n = el("a", "pf-snip"); n.href = p.at;
+        n.appendChild(el("span", "pf-snip-t", p.snip)); n.appendChild(el("span", "pf-from", "筆記：" + p.from));
+        card.appendChild(n);
+      }
+      var t = el("p", "pf-talks", p.talks + " 講談到　");
+      p.top.slice(0, 3).forEach(function (x) { var l = el("a", null, x.title); l.href = x.url; t.appendChild(l); });
+      card.appendChild(t);
+      card.hidden = false;
+    }
+    function deal() {
+      var p = all.slice();
+      for (var i = p.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = p[i]; p[i] = p[j]; p[j] = x; }
+      field.textContent = "";
+      p.slice(0, SHOWN).forEach(function (ph, i) {
+        var li = el("li"), a = el("a", "pf-w s" + size(ph), ph.phrase);
+        a.href = ph.at || "/dharma-notes/"; a.setAttribute("aria-expanded", "false");
+        a.addEventListener("click", function (ev) {
+          if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+          ev.preventDefault(); open(ph, a);
+        });
+        li.appendChild(a); field.appendChild(li);
+        if (!i) open(ph, a);
+      });
+    }
+    box.querySelector(".pf-deal").addEventListener("click", deal);
+    deal();
+    box.hidden = false;
+  }
   // 繼續: the talk left most recently in the notes' player (localStorage "pos:<video id>" = { t, d, at })
   var best = null;
   try {
