@@ -125,7 +125,7 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
       <p class="lead">歷年講經的學習筆記與完整逐字稿，以及隨法師的講解逐句研讀的漢傳佛典英文試譯。</p>
       <p class="lead-en" lang="en">Study notes and full transcripts of Dharma lectures on Chinese Buddhist texts, and provisional English of Chinese Buddhist texts read line by line through those lectures.</p>
     </div>
-    <!-- filled from /dharma-notes/glance.json; stays hidden if it cannot be read -->
+    <!-- filled from /phrases.json; stays hidden if it cannot be read -->
     <section class="pf" id="phrases" hidden aria-labelledby="pf-h">
       <div class="pf-head">
         <h2 id="pf-h">從一句話開始</h2>
@@ -198,17 +198,20 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
   </div>
 </div>
 <script>
-// Both read what dharma-notes publishes on this same domain; any failure leaves the parts hidden. ES5, like the notes.
+// The series come from what dharma-notes publishes on this same domain, the phrases from this site's own /phrases.json;
+// any failure leaves the part hidden. ES5, like the notes.
 (function () {
   if (!window.fetch) return;
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
-  // the series and the phrases the teacher returns to, from /dharma-notes/glance.json
+  // the series, from /dharma-notes/glance.json
   fetch("/dharma-notes/glance.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
     if (!g) return;
     var ul = document.getElementById("series");
     g.series.forEach(function (s) { var li = el("li"), a = el("a", null, s.name); a.href = s.url; a.appendChild(el("span", "n", s.n + " 講")); li.appendChild(a); ul.appendChild(li); });
     ul.hidden = !g.series.length;
-    phraseField(g.phrases || []);
+  })["catch"](function () {});
+  fetch("/phrases.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (p) {
+    if (p) phraseField(p);
   })["catch"](function () {});
   // a handful of phrases at a time, sized by how many talks say them; one opens a card: the phrase, a summary of
   // how it is taught, the canon text it comes from, a passage of the notes, the talks that say it most
