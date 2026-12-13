@@ -93,6 +93,7 @@ html, body { overflow-x: clip; }
 .ic-fig pre { margin: 0; font-size: .74rem; line-height: 1.45; white-space: pre; }
 .ic-foot { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: auto !important; padding-top: 14px; font-size: .86rem; }
 .ic-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+.ic-more a { white-space: normal; }
 .ic-from { flex: 1 1 100%; color: var(--ink-3); font-size: .8rem; }
 /* the two ways in: numbered like chapters, not boxed */
 .home .section-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 72px 0 0; padding-bottom: 14px; border-bottom: 1px solid var(--ink-3); font-size: 1.4rem; }
@@ -290,6 +291,11 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
         w.appendChild(tb); d.appendChild(w);
       }
       if (c.pre) { var f = el("div", "ic-fig"); f.appendChild(el("pre", null, c.pre)); d.appendChild(f); }
+      if (c.more) {
+        var mo = el("p", "pf-talks ic-more", (c.more.length + 1) + " 講談到　");
+        c.more.slice(0, 3).forEach(function (m) { var l = el("a", null, m.from); l.href = m.at; mo.appendChild(l); });
+        d.appendChild(mo);
+      }
       var foot = el("p", "ic-foot"), a = el("a", null, "讀這段筆記"); a.href = c.at; foot.appendChild(a);
       if (c.talk) { var t = el("a", null, "聽法師原講"); t.href = c.talk; foot.appendChild(t); }
       var from = el("span", "ic-from", c.from + "・學習筆記，AI 協助整理　"), how = el("a", null, "製作方式");
