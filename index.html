@@ -81,13 +81,13 @@ html, body { overflow-x: clip; }
 .pf-talks a { margin-right: 12px; white-space: nowrap; }
 /* cards from the notes: three of different kinds at a time, each leading back into its note and its talk */
 .ic[hidden] { display: none; }
-/* a row of text cards (故事 / 譬喻 / 實踐: two, three from 960px) over one full-width 表 or 圖 */
+/* a row of two text cards (故事 / 譬喻), one full-width 表 or 圖, then one full-width 日常實踐 */
 .ic-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px 0 0; }
 @media (min-width: 640px) { .ic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 960px) { .ic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; } }
-@media (max-width: 959px) { .ic-grid .ic-card:nth-child(3) { display: none; } }
-.ic-wide { padding-top: 20px; }
-@media (min-width: 960px) { .ic-wide { padding-top: 28px; } }
+@media (min-width: 960px) { .ic-grid { gap: 28px; } }
+.ic-wide, .ic-act { padding-top: 20px; }
+.ic-wide:empty, .ic-act:empty { display: none; }
+@media (min-width: 960px) { .ic-wide, .ic-act { padding-top: 28px; } }
 .ic-wide .ic-fig { max-height: 28rem; }
 .ic-card { display: flex; flex-direction: column; min-width: 0; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .ic-card p { margin: 0; }
@@ -245,6 +245,7 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
     <div aria-live="polite">
       <div class="ic-grid"></div>
       <div class="ic-wide"></div>
+      <div class="ic-act"></div>
     </div>
   </section>
 
@@ -299,11 +300,11 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
   fetch("/dharma-notes/insights.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (ix) {
     if (ix && ix.shards) insightCards(ix.shards);
   })["catch"](function () {});
-  // a row of text cards (故事 / 譬喻 / 實踐) and one 表 or 圖 below, drawn from one shard picked at random; 換一組 draws
+  // a row of text cards (故事 / 譬喻), one 表 or 圖 below it and one 日常實踐 below that, drawn from one shard picked at random; 換一組 draws
   // again from another. Each card is the note's own text and links to its place in the note and in the talk.
   var KIND = { "故事": "故事・公案", "譬喻": "譬喻", "實踐": "日常實踐", "表": "表", "圖": "圖" };
   function insightCards(n) {
-    var box = document.getElementById("insights"), grid = box.querySelector(".ic-grid"), wide = box.querySelector(".ic-wide"), got = {};
+    var box = document.getElementById("insights"), grid = box.querySelector(".ic-grid"), wide = box.querySelector(".ic-wide"), act = box.querySelector(".ic-act"), got = {};
     function shard(i) {
       if (got[i]) return Promise.resolve(got[i]);
       return fetch("/dharma-notes/insights/" + i + ".json").then(function (r) { return r.ok ? r.json() : null; })
@@ -351,13 +352,14 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
         var by = {};
         cs.forEach(function (c) { (by[c.k] = by[c.k] || []).push(c); });
         function pick(l) { return l[Math.floor(Math.random() * l.length)]; }
-        // one card of each text kind, in random order (the third is shown from 960px); one table or diagram below
-        var text = ["故事", "譬喻", "實踐"].filter(function (k) { return by[k]; });
+        // a 故事 and a 譬喻 in random order; one table or diagram below; one 日常實踐 last
+        var text = ["故事", "譬喻"].filter(function (k) { return by[k]; });
         for (var i = text.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = text[i]; text[i] = text[j]; text[j] = x; }
         var figs = (by["表"] || []).concat(by["圖"] || []);
-        grid.textContent = wide.textContent = "";
+        grid.textContent = wide.textContent = act.textContent = "";
         text.forEach(function (k) { grid.appendChild(card(pick(by[k]))); });
         if (figs.length) wide.appendChild(card(pick(figs)));
+        if (by["實踐"]) act.appendChild(card(pick(by["實踐"])));
         box.hidden = false;
       })["catch"](function () {});
     }
