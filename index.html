@@ -143,7 +143,8 @@ html, body { overflow-x: clip; }
 .way-list .n { flex: none; color: var(--ink-3); font-family: var(--sans); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .way-list[hidden] { display: none; }
 .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px 32px; list-style: none; margin: 24px 0 0; padding: 0; }
-.rules li { padding-top: 12px; }
+.rules li { border-top: 1px solid var(--ink-3); padding-top: 12px; }
+.home .section-title.rules-h { border-bottom: 0; padding-bottom: 0; }
 .rules h3 { margin: 0 0 6px; font-size: 1.05rem; }
 .rules p { margin: 0; color: var(--ink-2); font-size: .92rem; line-height: 1.8; }
 .rules p[lang="en"] { margin-top: 8px; color: var(--ink-3); font-size: .88rem; line-height: 1.65; }
@@ -245,7 +246,7 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
     </div>
   </section>
 
-  <h2 class="section-title">閱讀須知 <span class="muted" lang="en">Ground rules</span></h2>
+  <h2 class="section-title rules-h">閱讀須知 <span class="muted" lang="en">Ground rules</span></h2>
   <ul class="rules">
     <li>
       <h3>以原講與原典為準</h3>
