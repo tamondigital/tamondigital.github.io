@@ -77,6 +77,23 @@ html, body { overflow-x: clip; }
 .pf-from { display: block; margin-top: 4px; color: var(--accent); font-size: .84rem; }
 .pf-talks { margin-top: 10px !important; font-size: .86rem; color: var(--ink-3); }
 .pf-talks a { margin-right: 12px; white-space: nowrap; }
+/* cards from the notes: three of different kinds at a time, each leading back into its note and its talk */
+.ic[hidden] { display: none; }
+.ic-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px 0 0; }
+@media (min-width: 960px) { .ic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; } }
+.ic-card { display: flex; flex-direction: column; min-width: 0; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.ic-card p { margin: 0; }
+.ic-t { margin-top: 4px !important; font-family: var(--serif); font-size: 1.2rem; font-weight: 700; line-height: 1.5; color: var(--ink); }
+.ic-of { margin-top: 6px !important; color: var(--ink-3); font-size: .86rem; line-height: 1.6; }
+.ic-x { margin-top: 10px !important; color: var(--ink-2); font-family: var(--serif); line-height: 1.85; }
+.ic-fig { margin-top: 10px; max-height: 18rem; overflow: auto; }
+.ic-fig table { border-collapse: collapse; font-size: .84rem; line-height: 1.6; }
+.ic-fig th, .ic-fig td { min-width: 4.5em; padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.ic-fig th { color: var(--ink-3); font-weight: 600; white-space: nowrap; }
+.ic-fig pre { margin: 0; font-size: .74rem; line-height: 1.45; white-space: pre; }
+.ic-foot { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: auto !important; padding-top: 14px; font-size: .86rem; }
+.ic-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+.ic-from { flex: 1 1 100%; color: var(--ink-3); font-size: .8rem; }
 /* the two ways in: numbered like chapters, not boxed */
 .home .section-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 72px 0 0; padding-bottom: 14px; border-bottom: 1px solid var(--ink-3); font-size: 1.4rem; }
 .home .section-title .muted { font-family: var(--serif-latin); font-size: .95rem; font-weight: 400; }
@@ -192,6 +209,15 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
     </div>
   </section>
 
+  <!-- filled from /dharma-notes/insights.json and one of its shards; stays hidden if they cannot be read -->
+  <section class="ic" id="insights" hidden aria-labelledby="ic-h">
+    <div class="pf-head">
+      <h2 class="section-title" id="ic-h">從筆記拾起 <span class="muted" lang="en">From the notes</span></h2>
+      <button class="btn pf-deal ic-deal" type="button">換一組</button>
+    </div>
+    <div class="ic-grid" aria-live="polite"></div>
+  </section>
+
   <h2 class="section-title">閱讀須知 <span class="muted" lang="en">Ground rules</span></h2>
   <ul class="rules">
     <li>
@@ -225,8 +251,8 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
   </div>
 </div>
 <script>
-// The series come from what dharma-notes publishes on this same domain, the phrases from this site's own /phrases.json;
-// any failure leaves the part hidden. ES5, like the notes.
+// The series and the note cards come from what dharma-notes publishes on this same domain, the phrases from this
+// site's own /phrases.json; any failure leaves the part hidden. ES5, like the notes.
 (function () {
   if (!window.fetch) return;
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -240,6 +266,51 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
   fetch("/phrases.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (p) {
     if (p) phraseField(p);
   })["catch"](function () {});
+  fetch("/dharma-notes/insights.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (ix) {
+    if (ix && ix.shards) insightCards(ix.shards);
+  })["catch"](function () {});
+  // three cards of different kinds (故事 / 譬喻 / 實踐 / 表 / 圖), drawn from one shard picked at random; 換一組 draws
+  // again from another. Each card is the note's own text and links to its place in the note and in the talk.
+  var KIND = { "故事": "故事・公案", "譬喻": "譬喻", "實踐": "日常實踐", "表": "表", "圖": "圖" };
+  function insightCards(n) {
+    var box = document.getElementById("insights"), grid = box.querySelector(".ic-grid"), got = {};
+    function shard(i) {
+      if (got[i]) return Promise.resolve(got[i]);
+      return fetch("/dharma-notes/insights/" + i + ".json").then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (c) { if (c && c.length) got[i] = c; return got[i] || null; });
+    }
+    function card(c) {
+      var d = el("article", "ic-card"), k = el("span", "pf-k", KIND[c.k] + "　" + c.by);
+      d.appendChild(k); d.appendChild(el("p", "ic-t", c.t));
+      if (c.of) d.appendChild(el("p", "ic-of", "喻：" + c.of));
+      if (c.x) d.appendChild(el("p", "ic-x", c.x));
+      if (c.rows) {
+        var w = el("div", "ic-fig"), tb = el("table");
+        c.rows.forEach(function (r, i) { var tr = el("tr"); r.forEach(function (x) { tr.appendChild(el(i ? "td" : "th", null, x)); }); tb.appendChild(tr); });
+        w.appendChild(tb); d.appendChild(w);
+      }
+      if (c.pre) { var f = el("div", "ic-fig"); f.appendChild(el("pre", null, c.pre)); d.appendChild(f); }
+      var foot = el("p", "ic-foot"), a = el("a", null, "讀這段筆記"); a.href = c.at; foot.appendChild(a);
+      if (c.talk) { var t = el("a", null, "聽法師原講"); t.href = c.talk; foot.appendChild(t); }
+      var from = el("span", "ic-from", c.from + "・學習筆記，AI 協助整理　"), how = el("a", null, "製作方式");
+      how.href = "/dharma-notes/about/"; from.appendChild(how); foot.appendChild(from);
+      d.appendChild(foot);
+      return d;
+    }
+    function deal() {
+      shard(Math.floor(Math.random() * n)).then(function (cs) {
+        if (!cs) return;
+        var by = {}, kinds = [];
+        cs.forEach(function (c) { if (!by[c.k]) { by[c.k] = []; kinds.push(c.k); } by[c.k].push(c); });
+        for (var i = kinds.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = kinds[i]; kinds[i] = kinds[j]; kinds[j] = x; }
+        grid.textContent = "";
+        kinds.slice(0, 3).forEach(function (k) { var l = by[k]; grid.appendChild(card(l[Math.floor(Math.random() * l.length)])); });
+        box.hidden = false;
+      })["catch"](function () {});
+    }
+    box.querySelector(".ic-deal").addEventListener("click", deal);
+    deal();
+  }
   // a handful of phrases at a time, sized by how many talks say them; one opens a card: the phrase, a summary of
   // how it is taught, the canon text it comes from, a passage of the notes, the talks that say it most
   function phraseField(all) {
