@@ -99,7 +99,24 @@ html, body { overflow-x: clip; }
 .ic-fig pre { margin: 0; font-size: .74rem; line-height: 1.45; white-space: pre; }
 .ic-foot { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: auto !important; padding-top: 14px; font-size: .86rem; }
 .ic-foot a { display: inline-flex; align-items: center; min-height: 44px; }
-.ic-more a { white-space: normal; }
+/* a story or image several talks use: opened, the card takes the full row and lays every talk's own telling side by side, its own first */
+.ic-grid { grid-auto-flow: row dense; }
+.ic-grid .ic-card:has(.ic-cmp[open]) { grid-column: 1 / -1; }
+.ic-card:has(.ic-cmp[open]) > .ic-of, .ic-card:has(.ic-cmp[open]) > .ic-x, .ic-card:has(.ic-cmp[open]) > .ic-foot { display: none; }
+.ic-cmp { margin-top: 12px; border-top: 1px solid var(--line); }
+.ic-cmp summary { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent); font-size: .88rem; cursor: pointer; list-style: none; }
+.ic-cmp summary::-webkit-details-marker { display: none; }
+.ic-cmp summary::after { content: ""; width: 0; height: 0; border-top: 5px solid currentColor; border-left: 4px solid transparent; border-right: 4px solid transparent; }
+.ic-cmp[open] summary::after { transform: rotate(180deg); }
+.ic-cmp summary:hover { text-decoration: underline; }
+.ic-cmp ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0 28px; max-height: 32rem; overflow: auto; list-style: none; margin: 0; padding: 0; }
+.ic-cmp li { display: flex; flex-direction: column; padding: 12px 0; border-top: 1px solid var(--line); }
+.ic-cmp li p { margin: 0; }
+.ic-cmp .ic-at { color: var(--ink-3); font-size: .78rem; letter-spacing: .04em; }
+.ic-cmp .ic-ct { margin-top: 4px !important; font-family: var(--serif); font-weight: 700; color: var(--ink); line-height: 1.5; }
+.ic-cmp .ic-of { margin-top: 2px !important; }
+.ic-cmp .ic-x { margin-top: 6px !important; font-size: .92rem; line-height: 1.75; }
+.ic-cmp .ic-foot { padding-top: 4px; font-size: .82rem; }
 .ic-from { flex: 1 1 100%; color: var(--ink-3); font-size: .8rem; }
 /* the two ways in: numbered like chapters, not boxed */
 .home .section-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 72px 0 0; padding-bottom: 14px; border-bottom: 1px solid var(--ink-3); font-size: 1.4rem; }
@@ -300,17 +317,30 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
         w.appendChild(tb); d.appendChild(w);
       }
       if (c.pre) { var f = el("div", "ic-fig"); f.appendChild(el("pre", null, c.pre)); d.appendChild(f); }
-      if (c.more) {
-        var mo = el("p", "pf-talks ic-more", (c.more.length + 1) + (c.k === "譬喻" ? " 講用過這個譬喻　" : " 講談到　"));
-        c.more.slice(0, 3).forEach(function (m) { var l = el("a", null, m.from); l.href = m.at; mo.appendChild(l); });
-        d.appendChild(mo);
-      }
+      if (c.more) d.appendChild(compare(c));
       var foot = el("p", "ic-foot"), a = el("a", null, "讀這段筆記"); a.href = c.at; foot.appendChild(a);
       if (c.talk) { var t = el("a", null, "聽法師原講"); t.href = c.talk; foot.appendChild(t); }
       var from = el("span", "ic-from", c.from + "・學習筆記，AI 協助整理　"), how = el("a", null, "製作方式");
       how.href = "/dharma-notes/about/"; from.appendChild(how); foot.appendChild(from);
       d.appendChild(foot);
       return d;
+    }
+    // the other talks that tell this story or use this image, each with its own title, text and links, opened in place
+    function compare(c) {
+      var det = el("details", "ic-cmp"), ol = el("ol");
+      det.appendChild(el("summary", null, (c.more.length + 1) + (c.k === "譬喻" ? " 講用過這個譬喻・比較各講" : " 講談到這個故事・比較各講")));
+      [c].concat(c.more).forEach(function (m) {
+        var li = el("li");
+        li.appendChild(el("p", "ic-at", m.from));
+        if (m.t !== c.t) li.appendChild(el("p", "ic-ct", m.t));
+        if (m.of) li.appendChild(el("p", "ic-of", "喻：" + m.of));
+        if (m.x) li.appendChild(el("p", "ic-x", m.x));
+        var f = el("p", "ic-foot"), a = el("a", null, "讀這段筆記"); a.href = m.at; f.appendChild(a);
+        if (m.talk) { var t = el("a", null, "聽法師原講"); t.href = m.talk; f.appendChild(t); }
+        li.appendChild(f); ol.appendChild(li);
+      });
+      det.appendChild(ol);
+      return det;
     }
     function deal() {
       shard(Math.floor(Math.random() * n)).then(function (cs) {
