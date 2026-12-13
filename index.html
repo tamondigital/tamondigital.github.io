@@ -79,8 +79,14 @@ html, body { overflow-x: clip; }
 .pf-talks a { margin-right: 12px; white-space: nowrap; }
 /* cards from the notes: three of different kinds at a time, each leading back into its note and its talk */
 .ic[hidden] { display: none; }
+/* a row of text cards (故事 / 譬喻 / 實踐: two, three from 960px) over one full-width 表 or 圖 */
 .ic-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px 0 0; }
+@media (min-width: 640px) { .ic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 960px) { .ic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; } }
+@media (max-width: 959px) { .ic-grid .ic-card:nth-child(3) { display: none; } }
+.ic-wide { padding-top: 20px; }
+@media (min-width: 960px) { .ic-wide { padding-top: 28px; } }
+.ic-wide .ic-fig { max-height: 28rem; }
 .ic-card { display: flex; flex-direction: column; min-width: 0; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .ic-card p { margin: 0; }
 .ic-t { margin-top: 4px !important; font-family: var(--serif); font-size: 1.2rem; font-weight: 700; line-height: 1.5; color: var(--ink); }
@@ -120,7 +126,7 @@ html, body { overflow-x: clip; }
 .way-list .n { flex: none; color: var(--ink-3); font-family: var(--sans); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .way-list[hidden] { display: none; }
 .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px 32px; list-style: none; margin: 24px 0 0; padding: 0; }
-.rules li { border-top: 1px solid var(--ink-3); padding-top: 12px; }
+.rules li { padding-top: 12px; }
 .rules h3 { margin: 0 0 6px; font-size: 1.05rem; }
 .rules p { margin: 0; color: var(--ink-2); font-size: .92rem; line-height: 1.8; }
 .rules p[lang="en"] { margin-top: 8px; color: var(--ink-3); font-size: .88rem; line-height: 1.65; }
@@ -216,7 +222,10 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
       <h2 class="section-title" id="ic-h">從筆記拾起 <span class="muted" lang="en">From the notes</span></h2>
       <button class="btn pf-deal ic-deal" type="button">換一組</button>
     </div>
-    <div class="ic-grid" aria-live="polite"></div>
+    <div aria-live="polite">
+      <div class="ic-grid"></div>
+      <div class="ic-wide"></div>
+    </div>
   </section>
 
   <h2 class="section-title">閱讀須知 <span class="muted" lang="en">Ground rules</span></h2>
@@ -270,11 +279,11 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
   fetch("/dharma-notes/insights.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (ix) {
     if (ix && ix.shards) insightCards(ix.shards);
   })["catch"](function () {});
-  // three cards of different kinds (故事 / 譬喻 / 實踐 / 表 / 圖), drawn from one shard picked at random; 換一組 draws
+  // a row of text cards (故事 / 譬喻 / 實踐) and one 表 or 圖 below, drawn from one shard picked at random; 換一組 draws
   // again from another. Each card is the note's own text and links to its place in the note and in the talk.
   var KIND = { "故事": "故事・公案", "譬喻": "譬喻", "實踐": "日常實踐", "表": "表", "圖": "圖" };
   function insightCards(n) {
-    var box = document.getElementById("insights"), grid = box.querySelector(".ic-grid"), got = {};
+    var box = document.getElementById("insights"), grid = box.querySelector(".ic-grid"), wide = box.querySelector(".ic-wide"), got = {};
     function shard(i) {
       if (got[i]) return Promise.resolve(got[i]);
       return fetch("/dharma-notes/insights/" + i + ".json").then(function (r) { return r.ok ? r.json() : null; })
@@ -306,11 +315,16 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
     function deal() {
       shard(Math.floor(Math.random() * n)).then(function (cs) {
         if (!cs) return;
-        var by = {}, kinds = [];
-        cs.forEach(function (c) { if (!by[c.k]) { by[c.k] = []; kinds.push(c.k); } by[c.k].push(c); });
-        for (var i = kinds.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = kinds[i]; kinds[i] = kinds[j]; kinds[j] = x; }
-        grid.textContent = "";
-        kinds.slice(0, 3).forEach(function (k) { var l = by[k]; grid.appendChild(card(l[Math.floor(Math.random() * l.length)])); });
+        var by = {};
+        cs.forEach(function (c) { (by[c.k] = by[c.k] || []).push(c); });
+        function pick(l) { return l[Math.floor(Math.random() * l.length)]; }
+        // one card of each text kind, in random order (the third is shown from 960px); one table or diagram below
+        var text = ["故事", "譬喻", "實踐"].filter(function (k) { return by[k]; });
+        for (var i = text.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = text[i]; text[i] = text[j]; text[j] = x; }
+        var figs = (by["表"] || []).concat(by["圖"] || []);
+        grid.textContent = wide.textContent = "";
+        text.forEach(function (k) { grid.appendChild(card(pick(by[k]))); });
+        if (figs.length) wide.appendChild(card(pick(figs)));
         box.hidden = false;
       })["catch"](function () {});
     }
