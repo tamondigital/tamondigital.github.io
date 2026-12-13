@@ -64,6 +64,8 @@ html, body { overflow-x: clip; }
 .pf-w[aria-expanded="true"]::after { content: ""; margin-left: auto; padding-left: 12px; width: 0; height: 0; border-left: 7px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
 .pf-card { margin: 8px 0 0; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .pf-card[hidden] { display: none; }
+.pf-field .pf-card { margin: 0 0 14px; }
+@media (max-width: 959px) { .pf-w[aria-expanded="true"]::after { transform: rotate(90deg); } }
 .pf-card p { margin: 0; }
 .pf-phrase { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; line-height: 1.5; color: var(--ink); }
 .pf-k { display: block; margin-bottom: 2px; color: var(--ink-3); font-family: var(--sans); font-size: .76rem; letter-spacing: .06em; }
@@ -366,7 +368,14 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
   // how it is taught, the canon text it comes from, a passage of the notes, the talks that say it most
   function phraseField(all) {
     var box = document.getElementById("phrases"); if (!all.length) return;
-    var field = box.querySelector(".pf-field"), card = box.querySelector(".pf-card"), SHOWN = 7;
+    var field = box.querySelector(".pf-field"), card = box.querySelector(".pf-card"), body = card.parentNode, SHOWN = 7;
+    // narrow screens: the card opens under the phrase tapped, so reading it and picking the next one need no scrolling
+    var narrow = window.matchMedia ? matchMedia("(max-width: 959px)") : { matches: false };
+    function place() {
+      var on = field.querySelector('[aria-expanded="true"]');
+      if (narrow.matches && on) on.parentNode.appendChild(card); else if (card.parentNode !== body) body.appendChild(card);
+    }
+    if (narrow.addEventListener) narrow.addEventListener("change", place); else if (narrow.addListener) narrow.addListener(place);
     var ranked = all.slice().sort(function (a, b) { return b.talks - a.talks; });
     var top = ranked.slice(0, 8), li = Math.floor(Math.random() * top.length), lead = top[li];
     heroPhrase(lead);
@@ -399,6 +408,7 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
       p.top.slice(0, 3).forEach(function (x) { var l = el("a", null, x.title); l.href = x.url; t.appendChild(l); });
       card.appendChild(t);
       card.hidden = false;
+      place();
     }
     function deal() {
       var p = all.length > SHOWN ? all.filter(function (x) { return x !== lead; }) : all.slice();
@@ -409,8 +419,14 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
         a.href = ph.at || "/dharma-notes/"; a.setAttribute("aria-expanded", "false");
         a.addEventListener("click", function (ev) {
           if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
-          ev.preventDefault(); open(ph, a);
-          if (card.getBoundingClientRect().bottom > innerHeight) card.scrollIntoView({ block: "nearest" });
+          ev.preventDefault();
+          if (narrow.matches && a.getAttribute("aria-expanded") === "true") {
+            a.setAttribute("aria-expanded", "false"); card.hidden = true; return;
+          }
+          var y = a.getBoundingClientRect().top; open(ph, a);
+          var dy = a.getBoundingClientRect().top - y; if (dy) scrollBy(0, dy);
+          var over = card.getBoundingClientRect().bottom - innerHeight + 12;
+          if (over > 0) scrollBy(0, Math.min(over, a.getBoundingClientRect().top - 8));
         });
         li.appendChild(a); field.appendChild(li);
         if (!i) open(ph, a);
