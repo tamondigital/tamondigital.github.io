@@ -292,7 +292,7 @@ body:has(.resume:not([hidden])) .site-foot { padding-bottom: 72px; }
       }
       if (c.pre) { var f = el("div", "ic-fig"); f.appendChild(el("pre", null, c.pre)); d.appendChild(f); }
       if (c.more) {
-        var mo = el("p", "pf-talks ic-more", (c.more.length + 1) + " 講談到　");
+        var mo = el("p", "pf-talks ic-more", (c.more.length + 1) + (c.k === "譬喻" ? " 講用過這個譬喻　" : " 講談到　"));
         c.more.slice(0, 3).forEach(function (m) { var l = el("a", null, m.from); l.href = m.at; mo.appendChild(l); });
         d.appendChild(mo);
       }
