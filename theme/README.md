@@ -10,12 +10,13 @@ reference implementation.
 | `chrome.css` | base styles, the header with its phone menu, page widths, the 目次 rail, cards, pills, buttons, notice, segmented switch, footer |
 | `chrome.js` | phone menu, 目次 highlight while reading |
 | `headroom.js` | the header stays at the top, hides while reading down, returns on a hand scroll up; the 頂部 / Top button |
+| `consent.js` | Google Analytics behind an opt-in banner: nothing loads and no cookie is set until the visitor accepts; a footer `[data-consent-open]` link reopens the choice. The Measurement ID is its one constant `GA_ID`; empty, or off tiedy.com, it does nothing |
 | `logo.svg` | the tiedy mark as a standalone file: an off-white bodhi leaf on a near-black disc, the same as the favicon. For places outside the header (social avatars, documents). Headers draw the leaf inline instead (below), so it takes the text colour and fills its space |
 
 ## Using it in an app
 
 The source of truth is this folder. An app keeps a **synced copy** (so its build never depends on the network or
-on this repo being deployed) with a script that copies the files it uses in (`tokens.css`, `chrome.css`, `chrome.js`, `headroom.js`), e.g. `scripts/sync_theme.sh`.
+on this repo being deployed) with a script that copies the files it uses in (`tokens.css`, `chrome.css`, `chrome.js`, `headroom.js`, `consent.js`), e.g. `scripts/sync_theme.sh`.
 Edit the theme here, then run every app's sync and rebuild; never edit an app's copy. App-specific styles go in
 the app's own stylesheet, after the theme, and use the tokens (`var(--accent)`), never raw colours.
 
@@ -42,7 +43,13 @@ The header (labels in the site's own language; dharma-notes uses 選單):
 <footer class="site-foot"><p>…</p></footer>
 <script src="…/chrome.js" defer></script>
 <script src="…/headroom.js" defer></script>
+<script src="…/consent.js" defer></script>
 ```
+
+**Analytics consent.** Every page loads `consent.js` and its footer carries the way back to the choice:
+`<span data-consent-open hidden>・<a href="#">Cookie 設定</a></span>` (English: Cookie settings). The script unhides it
+only while analytics is configured. Both answers are plain `.btn`s of equal weight, never a seal. Each site's privacy
+text (dharma-notes `about/#privacy`, dharma-translations footer `#privacy`) names Google Analytics and how to withdraw.
 
 **Header while reading.** `headroom.js` keeps the header at the top of the window: it slides away while the reader
 scrolls down and comes back on any scroll up by hand, so the menu is never a long scroll away. A scroll the page
